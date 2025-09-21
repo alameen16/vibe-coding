@@ -1,0 +1,2 @@
+Fix the bugs in this HTML/CSS pricing card (box-shadow spelling error and missing closing </h2> tag).
+Then refactor it into a reusable Card(title, price, features) component in JavaScript so I can generate multiple pricing plans easily.

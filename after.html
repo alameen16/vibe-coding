@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+.pricing {
+  width: 300px;
+  margin: 20px auto;
+  background-color: #fff;
+  box-shadow: 0 0 10px #ccc;
+  padding: 20px;
+  text-align: left;
+  border-radius: 10px;
+  font-family: Arial, sans-serif;
+}
+
+.title {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.price {
+  font-size: 18px;
+  color: green;
+  margin: 10px 0;
+}
+
+.features {
+  list-style: none;
+  padding-left: 0;
+}
+
+.features li {
+  padding: 6px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.btn {
+  background: blue;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  margin-top: 15px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.btn:hover {
+  background: darkblue;
+}
+</style>
+</head>
+<body>
+
+<div id="app"></div>
+
+<script>
+function Card(title, price, features) {
+  const card = document.createElement("div");
+  card.className = "pricing";
+
+  card.innerHTML = `
+    <h2 class="title">${title}</h2>
+    <p class="price">${price}</p>
+    <ul class="features">
+      ${features.map(f => `<li>${f}</li>`).join("")}
+    </ul>
+    <button class="btn">Start Trial</button>
+  `;
+  return card;
+}
+
+const app = document.getElementById("app");
+
+// Example usage
+app.appendChild(Card("Basic Plan", "$9.99 /month", ["1 GB Storage", "Basic Support", "All Core Features"]));
+app.appendChild(Card("Pro Plan", "$19.99 /month", ["10 GB Storage", "Priority Support", "Advanced Features"]));
+app.appendChild(Card("Enterprise", "$49.99 /month", ["Unlimited Storage", "24/7 Support", "All Features"]));
+</script>
+
+</body>
+</html>
